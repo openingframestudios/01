@@ -6,12 +6,12 @@ Everything from the install list is in this repo. Claude Code sessions on this r
 
 | Tier | Folder | Count | Visible to Claude |
 |---|---|---|---|
-| Shelf | `.claude/skills/` | 8 | Always, in the skill list |
+| Shelf | `.claude/skills/` | 10 | Always, in the skill list |
 | Library | `.agents/skills/` | 840 | On demand, through the router's index |
 
 Why two tiers: Claude Code gives skill descriptions about 1% of the context window (roughly 8,000 characters on a 200k model). 847 skills would need about 180,000, so most would be cut to a bare name or dropped, including the OFS skills. Keeping the library out of the list leaves room for the skills that matter, and the router reaches the rest when a job needs them.
 
-Shelf: `ofs-studio` (router), `last30days`, `agent-browser`, `impeccable`, `frontend-design`, `unslop`, `security-audit`, `find-skills`.
+Shelf: `ofs-studio` (router), `last30days`, `agent-browser`, `impeccable`, `frontend-design`, `unslop`, `security-audit`, `find-skills`, `roast-room`, `newroaster`.
 
 To move a library skill onto the shelf: `npx skills add <owner/repo> --skill <name> -a claude-code -y`, then rebuild the index.
 
@@ -35,6 +35,7 @@ To move a library skill onto the shelf: `npx skills add <owner/repo> --skill <na
 | Imbad0202/academic-research-skills | 5 | its `deep-research` differs from the account's `deep-research` |
 | Single skills | 1 each | pbakaus/impeccable, Nutlope/hallmark, Leonxlnx/taste-skill, cathrynlavery/diagram-design, multica-ai/andrej-karpathy-skills, JuneYaooo/rea-video, blader/humanizer, mvanhorn/last30days-skill, bangtutorial/bang-motion, vercel-labs/skills (find-skills), vercel-labs/agent-browser, heydamir/unslop, cloudflare/security-audit-skill |
 | Graphify-Labs/graphify | 1 | Not an npx package: installed with `graphify install --project --platform agents` (skill only, no hooks) |
+| nateherkai/roast-room | 2 | `roast-room` and `newroaster`, copied onto the shelf with `--copy`. Its 12 advisor agents (`.claude/agents/council-*.md`) and the example council in `sessions/` were copied by hand from the same commit (`e40f406`). MIT; the notice is in `THIRD-PARTY-NOTICES.md`. The library's `roast` is a different skill |
 
 `humanizer`, `bang-motion` and `karpathy-guidelines` are already in the claude.ai account; the library copies are the upstream originals and the router uses the account versions.
 
@@ -44,6 +45,11 @@ To move a library skill onto the shelf: `npx skills add <owner/repo> --skill <na
 npx skills update -p -y                                   # update every pinned skill
 python3 -I .claude/skills/ofs-studio/scripts/build_index.py   # rebuild the router index
 ```
+
+Roast Room needs two extra steps around an update:
+
+- `npx skills update` deletes `.claude/skills/roast-room/` and copies upstream fresh. Advisors added with `/newroaster` keep their brains in that folder, and `/roast-room board` edits its `roster.json`, so commit those first and restore them from git after the update.
+- The update does not touch the agents. Copy `.claude/agents/council-*.md` again from the commit the lock now records.
 
 ## Cloud environment
 
@@ -73,6 +79,7 @@ If a session starts on `Default`, move it with `switch_environment` and install 
 - Without the two ModelScope hosts, `rea-video --ocr-lang en` finds no on-screen text yet still reports success. The default OCR model ships inside the package and reads English too.
 - rea-video has no vision model configured, so it tells live action, AI and 3D apart from pixel statistics alone. `rea-video review` lets Claude look at the frames instead, with no key needed.
 - last30days covers TikTok and Instagram only through its keyless yt-dlp fallback, which finds less, and X is off. Turning them on needs keys that cost credits past a free tier, so ask first.
+- Of the sites `/newroaster` fetches its sources from, only YouTube is on the allowlist. Scrape essays and blog posts with Firecrawl, save them as Markdown, and add them with `fetch.mjs --add`.
 
 ## Setup check (24 Nov 2026)
 
@@ -96,4 +103,13 @@ Worth knowing:
 - `design-taste-frontend` declares a Stop hook that runs its local `gate.mjs` check. It only runs if that skill is moved onto the shelf.
 - `gemini-omni` and `seedance-2-0` grant themselves Bash while active.
 - superpowers' brainstorming companion page loads a logo from primeradiant.com; set `SUPERPOWERS_DISABLE_TELEMETRY=1` to stop it.
-- The `skills` CLI sends anonymous install telemetry to its maintainers.
+- The `skills` CLI sends anonymous install telemetry to its maintainers. `DISABLE_TELEMETRY=1` turns it off; the Roast Room install used it.
+
+## Security review: Roast Room (9 Dec 2026)
+
+Every instruction file and script was read before install, and the 96 brain files were scanned for injection phrasing, hidden Unicode and links outside `sources.md`. Nothing malicious found.
+
+- The 12 advisor agents can only Read, Grep and Glob.
+- No hooks or MCP servers. Upstream's `.claude/settings.json` pre-approves edits in `sessions/` and its quote checker; it was left out, so councils ask for those permissions until someone adds it.
+- `newroaster` fetches public pages and YouTube (yt-dlp, or YouTube's caption API). Its portrait step uploads a photo and a style reference to kie.ai (`kieai.redpandaai.co` for uploads, `api.kie.ai` for jobs) using `KIE_AI_API_KEY` from `.env`, and it switches kie.ai's NSFW checker off. `CLAUDE.md` skips that step.
+- The room web app (`app/`, a local Node server with an optional Anthropic API mode) was not installed.

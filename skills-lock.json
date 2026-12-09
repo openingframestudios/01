@@ -3504,6 +3504,14 @@
       "skillPath": "07-safety-alignment/nemo-guardrails/SKILL.md",
       "computedHash": "ee3926e2d8356829a89ca0cf23fc63b3ab7947b8a26d11740e4944ef7df9f807"
     },
+    "newroaster": {
+      "source": "nateherkai/roast-room",
+      "commit": "e40f40652d5690c4d9f928c4794c673a99f2cd0e",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/newroaster/SKILL.md",
+      "computedHash": "e153c42fde962a5bc14bf4dc0649e11bcb33630448fa9de800239d379c3b04e6",
+      "installMode": "copy"
+    },
     "nis2-readiness": {
       "source": "alirezarezvani/claude-skills",
       "commit": "ea7b5ab8da93bbba8880152d9ccb8c9979f12252",
@@ -4399,6 +4407,14 @@
       "sourceType": "github",
       "skillPath": "productivity/roast/skills/roast/SKILL.md",
       "computedHash": "f57078be463d61f41545bce2b79f795e0de75aebb7aeff6f6b3ee83196133972"
+    },
+    "roast-room": {
+      "source": "nateherkai/roast-room",
+      "commit": "e40f40652d5690c4d9f928c4794c673a99f2cd0e",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/roast-room/SKILL.md",
+      "computedHash": "ed9ccdec34ad5b74fed8343d833459a6e96f3c5c03b281166708ba3f71f4f466",
+      "installMode": "copy"
     },
     "run-without-you": {
       "source": "alirezarezvani/claude-skills",

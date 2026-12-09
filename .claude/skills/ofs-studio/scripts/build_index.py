@@ -96,6 +96,7 @@ OVERRIDES = {
     **{n: "planning-thinking" for n in (
         "brainstorming", "writing-plans", "executing-plans", "grill-me", "grilling", "grill-with-docs",
         "think", "pre-mortem", "strategy-red-team", "stress-test", "challenge", "roast", "decide",
+        "roast-room", "newroaster",
         "hard-call", "teach", "to-questionnaire", "wait-what", "brainstorm-ideas-new",
         "brainstorm-ideas-existing", "brainstorm-experiments-new", "brainstorm-experiments-existing",
         "brainstorm-okrs", "identify-assumptions-new", "identify-assumptions-existing",

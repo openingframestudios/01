@@ -1,0 +1,8 @@
+# Roast Room. This repo is public, so councils stay out of git: they hold real business numbers.
+# The one example council ships because the skill uses it as its format reference.
+sessions/*
+!sessions/2026-10-09-example-take-the-seed/
+# /newroaster's raw sources: full third-party transcripts and essays. Only the brain is committed.
+build/
+# Keys, such as KIE_AI_API_KEY for /newroaster portraits
+.env

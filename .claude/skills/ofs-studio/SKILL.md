@@ -12,7 +12,7 @@ Match the job to a pipeline below and run its steps in order. Skip a step only w
 - **OFS skills (the user's own, in their claude.ai account; shown as `anthropic-skills:<name>` in Claude Code):** `ofs-reel`, `ofs-cinematic-playbook`, `ofs-key-art`, `ofs-ad-factory`, `ofs-indian-characters`, `reel-breakdown`, `bang-motion`, `humanizer`, `deep-research`.
 - **Connectors (run server-side, so the container's network limits do not apply):** vidIQ (YouTube, Instagram and TikTok research: `vidiq_instagram_tiktok_outlier_search`, `vidiq_outliers`, `vidiq_trending_videos`, `vidiq_keyword_research`, `vidiq_video_transcript`, `vidiq_watch_shortform_content`, `vidiq_tiktok_trending_sound_search`, `vidiq_score_title`, `vidiq_score_thumbnail`, `vidiq_comment_insights`), Metricool (scheduling, best time to post, analytics), Windsor.ai (organic analytics for Instagram, Facebook, TikTok, YouTube, LinkedIn, Threads, Google Business Profile), Gmail, Google Calendar, Google Drive, Google Docs and Google Sheets (scripts, briefs, content calendars), and Firecrawl (`firecrawl_search` for web search and `firecrawl_scrape` for one page are routine research; `firecrawl_agent` multi-site jobs and Alexandria provider lookups such as TikTok or Instagram data charge more credits, so ask first). CreatorBerry (video research and hook patterns) works once the user connects it at claude.ai/customize/connectors; check with ListConnectors.
 - **Plugin skills in the session:** `social-media-skills:*` (hook-writer, reels-script, caption-writer, hashtag-strategy, trend-jacking, viral-reverse-engineering, competitor-analysis, content-calendar, batch-content-plan, analytics-and-reporting, thumbnail-design, kling, veo-3, nano-banana, ai-voiceover, suno and more), `marketing:*`, `marketing-psychology:*`, `founderos:*`.
-- **Shelf skills (in the skill list):** `last30days`, `agent-browser`, `impeccable`, `frontend-design`, `unslop`, `security-audit`, `find-skills`.
+- **Shelf skills (in the skill list):** `last30days`, `agent-browser`, `impeccable`, `frontend-design`, `unslop`, `security-audit`, `find-skills`, `roast-room` (a council of 12 simulated advisors, agents `council-*`) and `newroaster` (adds an advisor).
 - **Library (840 skills, not in the skill list):** start at `library/INDEX.md` (in this skill's folder), open the category file, then Read `.agents/skills/<name>/SKILL.md` and follow it. Resolve its relative paths from that skill's folder.
 
 Use whatever subset exists in the current surface. In a claude.ai chat there is no `.agents/skills`; use the OFS skills, plugins and connectors there.
@@ -52,6 +52,9 @@ Use whatever subset exists in the current surface. In a claude.ai chat there is 
 
 ### 8. Any client-facing words
 Run `humanizer` last on every caption, script, email and page. Library `writing-shape` helps with long-form structure.
+
+### 9. Business decisions (OFS's own or a client's)
+`roast-room` puts one decision (pricing a package, a hire, a new service line, a big spend, a pivot) to a council of simulated advisors and returns a scored verdict. Full council for one-way doors, `--quick` for reversible calls, `ask <seat>` for one view. Feed it real numbers from Windsor, Metricool or the user; mark anything else as assumed. `CLAUDE.md` lists what differs in this repo.
 
 ### Vague brief or new campaign
 Run library `brainstorming` (superpowers) or `grill-me` first to pin down goal, audience, offer and deliverable, then pick the pipeline.
